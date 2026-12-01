@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background-color: #f4f7f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .register-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 980px;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            overflow: hidden;
+        }
+        /* Left Section: พื้นหลังสี #80deea */
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 48px 40px;
+            text-align: left;
+            background: linear-gradient(160deg, #80deea 0%, #5ecad8 100%);
+            color: #0f2930;
+        }
+        .badge-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: #0b3942;
+            background-color: rgba(255, 255, 255, 0.45);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .headline {
+            font-size: 24px;
+            color: #0b252c;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+        .subheadline {
+            font-size: 14px;
+            color: #16424d;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #0f2930;
+            background-color: rgba(255, 255, 255, 0.55);
+            padding: 10px 14px;
+            border-radius: 10px;
+        }
+        .feature-list i {
+            color: #006978;
+            font-size: 14px;
+        }
+        /* Right Section */
+        .right-panel {
+            flex: 1.2;
+            padding: 40px 50px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-label {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #4a5568;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .info-icon {
+            margin-left: 6px;
+            color: #94a3b8;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: #a0aec0;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 38px 10px 38px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2d3748;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #55b090;
+            box-shadow: 0 0 0 3px rgba(85, 176, 144, 0.15);
+        }
+        .input-wrapper:focus-within .input-icon {
+            color: #55b090;
+        }
+        .form-control::placeholder {
+            color: #cbd5e0;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            color: #a0aec0;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover {
+            color: #4a5568;
+        }
+        .strength-bar {
+            height: 4px;
+            width: 100%;
+            background-color: #edf2f7;
+            border-radius: 999px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #e53e3e;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin: 18px 0;
+            font-size: 12.5px;
+            color: #4a5568;
+        }
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 3px;
+            margin-right: 10px;
+            width: 15px;
+            height: 15px;
+            accent-color: #55b090;
+            cursor: pointer;
+        }
+        .checkbox-group a {
+            color: #2d3748;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+        .recaptcha-mock {
+            border: 1px solid #d3d3d3;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 280px;
+            margin-bottom: 20px;
+        }
+        .recaptcha-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #333;
+        }
+        .recaptcha-left input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+        .recaptcha-right {
+            text-align: center;
+            font-size: 9px;
+            color: #777;
+        }
+        .recaptcha-right i {
+            font-size: 20px;
+            color: #4285f4;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #68c3a3 0%, #4da888 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(85, 176, 144, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(85, 176, 144, 0.35);
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #718096;
+        }
+        .login-link a {
+            color: #4c51bf;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        @media (max-width: 768px) {
+            .register-container {
+                flex-direction: column;
+            }
+            .left-panel {
+                padding: 30px 24px;
+                align-items: center;
+                text-align: center;
+            }
+            .feature-list li {
+                justify-content: center;
+            }
+            .right-panel {
+                padding: 30px 24px;
+            }
+            .recaptcha-mock {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <!-- ฝั่งซ้าย: พื้นหลังสี #80deea -->
+    <div class="left-panel">
+        <span class="badge-text">สร้างบัญชีฟรี</span>
+        <h2 class="headline">Get started with a free account</h2>
+        <p class="subheadline">กรอกข้อมูลให้ครบถ้วนเพื่อเริ่มต้นใช้งานระบบและจัดการบัญชีของคุณ</p>
+        <ul class="feature-list">
+            <li><i class="fa-solid fa-circle-check"></i> ใช้งานฟรี ไม่มีค่าใช้จ่ายเริ่มต้น</li>
+            <li><i class="fa-solid fa-shield-halved"></i> ข้อมูลส่วนตัวปลอดภัยและเป็นความลับ</li>
+            <li><i class="fa-solid fa-bolt"></i> สมัครง่าย ใช้เวลาไม่ถึง 1 นาที</li>
+        </ul>
+    </div>
+
+    <!-- ฝั่งขวา: ฟอร์มสมัครสมาชิก -->
+    <div class="right-panel">
+        <form id="registerForm">
+            <div class="form-group">
+                <label class="form-label">ชื่อจริง</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input type="text" class="form-control" placeholder="First Name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">นามสกุล</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input type="text" class="form-control" placeholder="Last Name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">อีเมล</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-at input-icon"></i>
+                    <input type="email" class="form-control" placeholder="Email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    รหัสผ่าน
+                    <i class="fa-solid fa-circle-info info-icon" title="รหัสผ่านควรมีความยาวอย่างน้อย 8 ตัวอักษร"></i>
+                </label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password" class="form-control" placeholder="Password" oninput="updateStrength(this.value)" required>
+                    <i class="fa-regular fa-eye toggle-password" onclick="togglePass('password', this)"></i>
+                </div>
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strengthFill"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">ยืนยันรหัสผ่าน</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm Password" required>
+                    <i class="fa-regular fa-eye toggle-password" onclick="togglePass('confirmPassword', this)"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">เบอร์โทรศัพท์</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-phone input-icon"></i>
+                    <input type="tel" class="form-control" placeholder="Phone" required>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">
+                    คุณได้อ่านและยอมรับ <a href="#">เงื่อนไขการใช้บริการ</a> และ <a href="#">นโยบายความเป็นส่วนตัว</a>
+                </label>
+            </div>
+
+            <!-- จำลองกล่อง reCAPTCHA -->
+            <div class="recaptcha-mock">
+                <div class="recaptcha-left">
+                    <input type="checkbox" id="robotCheck" required>
+                    <label for="robotCheck">I'm not a robot</label>
+                </div>
+                <div class="recaptcha-right">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>reCAPTCHA</span><br>
+                    Privacy - Terms
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">สมัครสมาชิก</button>
+
+            <p class="login-link">เป็นสมาชิกอยู่แล้ว? <a href="#">เข้าสู่ระบบ</a></p>
+        </form>
+    </div>
+</div>
+
+<script>
+    function togglePass(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    }
+
+    function updateStrength(val) {
+        const fill = document.getElementById('strengthFill');
+        let width = 0;
+        let color = '#e53e3e';
+        if (val.length > 0 && val.length < 6) {
+            width = 33;
+            color = '#e53e3e';
+        } else if (val.length >= 6 && val.length < 8) {
+            width = 66;
+            color = '#ed8936';
+        } else if (val.length >= 8) {
+            width = 100;
+            color = '#48bb78';
+        }
+        fill.style.width = width + '%';
+        fill.style.backgroundColor = color;
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const pass = document.getElementById('password').value;
+        const confirmPass = document.getElementById('confirmPassword').value;
+        if (pass !== confirmPass) {
+            alert('รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน');
+            return;
+        }
+        alert('สมัครสมาชิกสำเร็จ!');
+    });
+</script>
+
+</body>
+</html>
